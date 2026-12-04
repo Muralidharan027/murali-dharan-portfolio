@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import { Mail, MapPin, Phone, Send } from 'lucide-react'
 import illustration from '../assets/contact-illustration.webp'
 import darkArtwork from '../assets/contact-dark-artwork.webp'
@@ -7,10 +8,14 @@ import { pageLink, paths } from '../routes'
 import '../styles/contact.css'
 
 const connectEmail = 'muralidharan.connect@gmail.com'
-const contactFormAction = 'https://formsubmit.co/30c526dbc1323980837c1a6492ada65f'
+const contactFormAction = 'https://api.web3forms.com/submit'
+const contactAccessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() ?? ''
 
 export function ContactPage({ dark }: { dark: boolean }) {
   const [desktop, setDesktop] = useState(() => window.matchMedia('(min-width: 761px)').matches)
+  const [messageAccepted, setMessageAccepted] = useState(() => new URLSearchParams(window.location.search).get('sent') === '1')
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const showDarkArtwork = dark && desktop
 
   useEffect(() => {
@@ -22,10 +27,31 @@ export function ContactPage({ dark }: { dark: boolean }) {
   }, [])
 
   const returnUrl = new URL(window.location.href)
-  const messageAccepted = returnUrl.searchParams.get('sent') === '1'
   returnUrl.pathname = pageLink(paths.contact, 'en')
   returnUrl.searchParams.set('sent', '1')
   returnUrl.hash = 'contact-confirmation'
+
+  useEffect(() => {
+    if (messageAccepted) document.getElementById('contact-confirmation')?.focus()
+  }, [messageAccepted])
+
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (sending) return
+    const body = new FormData(event.currentTarget)
+    setSending(true)
+    setSendError('')
+    try {
+      const response = await fetch(contactFormAction, { method: 'POST', headers: { Accept: 'application/json' }, body })
+      const result = await response.json()
+      if (!response.ok || result.success !== true) throw new Error('Submission failed')
+      setMessageAccepted(true)
+    } catch {
+      setSendError('Your message couldn’t be sent. Please try again or use the email link.')
+    } finally {
+      setSending(false)
+    }
+  }
 
   return (
     <main id="main" className="contact-screen" lang="en" aria-labelledby="contact-title">
@@ -54,7 +80,9 @@ export function ContactPage({ dark }: { dark: boolean }) {
         <svg className="contact-form-arrow" aria-hidden="true" viewBox="0 0 90 74" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 3c-3 31 25 53 78 57m-16-15 19 15-17 12" />
         </svg>
-        {messageAccepted ? (
+        {!contactAccessKey ? (
+          <p className="contact-form" role="status">Use the email link to get in touch.</p>
+        ) : messageAccepted ? (
           <section className="contact-form" id="contact-confirmation" aria-labelledby="contact-thanks-title" tabIndex={-1}>
             <div className="contact-confirmation contact-form-wide">
               <h2 id="contact-thanks-title">thank you...Have a Nice Day</h2>
@@ -62,8 +90,10 @@ export function ContactPage({ dark }: { dark: boolean }) {
             </div>
           </section>
         ) : (
-          <form className="contact-form" action={contactFormAction} method="post" aria-describedby="contact-send-note">
-            <input type="hidden" name="_next" value={returnUrl.href} />
+          <form className="contact-form" action={contactFormAction} method="post" onSubmit={sendMessage} aria-describedby="contact-send-note">
+            <input type="hidden" name="access_key" value={contactAccessKey} />
+            <input type="hidden" name="redirect" value={returnUrl.href} />
+            <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
             <label>
               <span className="sr-only">Your Name</span>
               <input name="name" autoComplete="name" placeholder="Your Name" required maxLength={100} />
@@ -74,16 +104,17 @@ export function ContactPage({ dark }: { dark: boolean }) {
             </label>
             <label className="contact-form-wide">
               <span className="sr-only">Subject</span>
-              <input name="_subject" placeholder="Subject" required maxLength={160} />
+              <input name="subject" placeholder="Subject" required maxLength={160} />
             </label>
             <label className="contact-form-wide">
               <span className="sr-only">Your Message</span>
               <textarea name="message" placeholder="Your Message" rows={4} required maxLength={1500} />
             </label>
-            <button className="contact-send contact-form-wide" type="submit">
-              Send Message <Send aria-hidden="true" strokeWidth={1.55} />
+            <button className="contact-send contact-form-wide" type="submit" disabled={sending}>
+              {sending ? 'Sending…' : 'Send Message'} <Send aria-hidden="true" strokeWidth={1.55} />
             </button>
-            <p id="contact-send-note" className="sr-only">FormSubmit handles delivery by email and may ask you to complete a spam check.</p>
+            <p id="contact-send-note" className="sr-only">Web3Forms handles delivery by email.</p>
+            {sendError && <p className="contact-form-wide" role="alert">{sendError}</p>}
           </form>
         )}
       </div>

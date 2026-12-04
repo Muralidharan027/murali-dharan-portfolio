@@ -71,6 +71,17 @@
 [data-theme='dark'] .work-showcase-card .work-sketch img { --paper-mask: url('../assets/featured-sketch-art-mask.png'); }
 [data-theme='dark'] .mic-art img { --paper-mask: url('../assets/mic-mac-work-art-mask.png'); }
 
+/* Trim stray lines on the edges of cropped artwork without clipping the card borders. */
+[data-theme='dark'] :is(.work-sketch, .about-art, .mic-art, .dgard-video-art, .mergex-exploration-illustration, .landing-hero-art) {
+  mask-image: linear-gradient(90deg, transparent 1px, #000 3px, #000 calc(100% - 3px), transparent calc(100% - 1px)),
+    linear-gradient(transparent 1px, #000 3px, #000 calc(100% - 3px), transparent calc(100% - 1px));
+  mask-composite: intersect;
+}
+
+[data-theme='dark'] :is(.landing-about-art, .dgard-art, .mergex-building-illustration, .mergex-contribution-art img) {
+  clip-path: inset(2px);
+}
+
 [data-theme='dark'] .landing-hero::after { background: var(--night-accent); }
 [data-theme='dark'] :is(.landing-button.filled, .work-showcase-top span, .work-journey li::before, .work-showcase-dot[aria-pressed='true']::before) {
   background: var(--night-accent);

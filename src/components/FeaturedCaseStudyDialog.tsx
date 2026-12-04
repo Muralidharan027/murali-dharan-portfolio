@@ -145,7 +145,7 @@ export function FeaturedCaseStudyDialog({ project, nextTitle, onNext, dialogRef 
                     )}
                   </>
                 ) : links.map(({ label, href }) => (
-                  <a key={href} className="landing-button" href={href} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight aria-hidden="true" /></a>
+                  <a key={href} className={project.id === 'bridal' ? 'landing-button bridal-reel-link' : 'landing-button'} href={href} target="_blank" rel="noopener noreferrer">{label} <ArrowUpRight aria-hidden="true" /></a>
                 ))}
               </section>
             )}

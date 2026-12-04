@@ -6,7 +6,7 @@ import { getPath, pagePaths, paths } from './routes'
 
 const AboutPage = lazy(() => import('./components/AboutPage').then(module => ({ default: module.AboutPage })))
 const ContactPage = lazy(() => import('./components/ContactPage').then(module => ({ default: module.ContactPage })))
-const JournalPage = lazy(() => import('./components/JournalPage').then(module => ({ default: module.JournalPage })))
+const JournalPage = lazy(() => import('./components/JournalComingSoon'))
 const LandingPage = lazy(() => import('./components/LandingPage').then(module => ({ default: module.LandingPage })))
 const DetailPage = lazy(() => import('./components/DetailPage'))
 const NotFoundPage = lazy(() => import('./components/NotFoundPage'))

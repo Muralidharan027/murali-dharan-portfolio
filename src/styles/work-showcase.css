@@ -70,3 +70,8 @@
   .work-journey-header > .work-sketch { align-self: center; max-inline-size: 39%; }
   .work-journey-card { grid-template-columns: minmax(0, 1fr); }
 }
+.work-showcase-grid { touch-action: pan-y pinch-zoom; user-select: none; translate: var(--swipe-offset, 0) 0; }
+.work-showcase-card { cursor: grab; }
+.work-showcase-card:active { cursor: grabbing; }
+.work-card-open { display: inline-flex; align-items: center; gap: 0.3rem; margin-block-start: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: #ffcf34; color: #211c15; font-size: 0.72rem; font-weight: 800; }
+.work-card-open svg { inline-size: 0.8rem; block-size: 0.8rem; }

@@ -86,7 +86,7 @@
 
 [data-theme='dark'] .not-found-art {
   mix-blend-mode: normal;
-  border-radius: 1rem;
+  filter: grayscale(1) invert(1) url('#remove-artwork-background');
 }
 
 @media (max-width: 640px) {

@@ -65,7 +65,7 @@ function AboutPortrait() {
           <AboutArtwork kind="portrait" label="Hand-drawn portrait of Muralidharan in front of a yellow circle" />
         </span>
         <span className="about-portrait-face about-portrait-face--photo" aria-hidden={!flipped}>
-          {photoRequested && <img src={portraitPhoto} alt="Muralidharan with his hands clasped" width={1536} height={1024} onLoad={() => setPhotoReady(true)} />}
+          {photoRequested && <span className="about-photo-outline"><img src={portraitPhoto} alt="Muralidharan with his hands clasped" width={1536} height={1024} onLoad={() => setPhotoReady(true)} /></span>}
         </span>
       </span>
     </button>
@@ -86,7 +86,7 @@ export function AboutPage({ language }: { language: Language }) {
                 <p className="about-kicker">A little about me.</p>
                 <h1 id="about-title">Curious by Nature,<br />A Creator by Choice.</h1>
                 <SketchMark />
-                <p>I’m Muralidharan. I enjoy exploring ideas, understanding how things work and finding interesting perspectives in everyday things.</p>
+                <p>I'm <strong><mark className="about-name">Muralidharan.</mark></strong> I enjoy exploring ideas, understanding how things work and finding interesting perspectives in everyday things.</p>
               </div>
               <aside className="about-thoughts" aria-label="Things I’m curious about">
                 <ul>{['Ideas', 'People', 'Stories', 'Business', 'Technology'].map((word) => <li key={word}>{word}</li>)}</ul>

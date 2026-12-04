@@ -104,3 +104,10 @@
   .about-closing { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
   .about-closing > div:last-child { grid-column: 1 / -1; }
 }
+.about-photo-outline {
+  display: block;
+  scale: 1.13;
+  filter: drop-shadow(1px 0 #ffc52c) drop-shadow(-1px 0 #ffc52c)
+    drop-shadow(0 1px #ffc52c) drop-shadow(0 -1px #ffc52c);
+}
+.about-name { padding-inline: 0.18em; border-radius: 0.2em; color: #201708; background: #ffcf34; }

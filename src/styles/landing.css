@@ -157,17 +157,6 @@
 
 .landing-about { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr); align-items: center; gap: 1rem; padding: 1.05rem 2.5% 1.4rem; border-block-start: 1px solid var(--line); }
 .landing-about .sketch-mark { inline-size: min(50%, 13rem); margin-inline-start: 6%; }
-.landing-about-link {
-  display: inline;
-  font-size: clamp(2.15rem, 4.65vw, 3.8rem);
-  line-height: 1.06;
-  letter-spacing: -0.045em;
-}
-.landing-about-link:is(:hover, :focus-visible) { color: #d79b00; }
-.landing-about-link:is(:hover, :focus-visible) .variable-proximity-letter { -webkit-text-stroke: 0.018em var(--ink); }
-[data-theme='dark'] .landing-about-link:is(:hover, :focus-visible) { color: var(--night-accent); }
-[data-theme='dark'] .landing-about-link:is(:hover, :focus-visible) .variable-proximity-letter { -webkit-text-stroke: 0; }
-.landing-about-link svg { display: inline-block; inline-size: 0.68em; block-size: 0.68em; margin-inline-start: 0.22em; vertical-align: 0.06em; }
 .landing-about-link:focus-visible { text-decoration: underline; text-underline-offset: 0.18em; }
 .landing-about p:not(.landing-kicker), .landing-journal p:not(.landing-kicker) { max-inline-size: 36ch; margin: 0.45rem 0 0.9rem; font-size: 0.95rem; line-height: 1.38; }
 
@@ -225,4 +214,29 @@
   .landing-about-art { width: min(100%, 25rem); margin-inline: auto; }
   .landing-journal { flex-wrap: wrap; }
   .landing-journal, .landing-profile-links { padding-inline: 3%; }
+}
+.landing-about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid #c58c00;
+  border-radius: 0.55rem;
+  color: #201708;
+  background: #ffcd42;
+  font-size: clamp(1.15rem, 2.6vw, 2rem);
+  font-weight: 750;
+  line-height: 1.18;
+}
+.landing-about-link svg { flex: none; margin-inline-start: 0; }
+.landing-about-link:is(:hover, :focus-visible),
+[data-theme='dark'] .landing-about-link:is(:hover, :focus-visible) { color: #201708; background: #ffe184; }
+.landing-about-link:is(:hover, :focus-visible) .variable-proximity-letter { -webkit-text-stroke: 0; }
+.journal-coming-soon { display: grid; place-items: center; padding: 4rem 1.5rem; text-align: center; }
+.journal-coming-soon section { max-inline-size: 34rem; }
+.journal-coming-soon h1 { font-size: clamp(3rem, 9vw, 6rem); line-height: 1; letter-spacing: -0.06em; }
+.journal-coming-soon section > p:not(.landing-kicker) { margin: 1rem auto 1.5rem; max-inline-size: 42ch; line-height: 1.55; }
+@media (max-width: 800px) {
+  .landing-profile-links { flex-direction: column; align-items: flex-start; }
+  .landing-profile-links .landing-button:last-child { margin-inline-start: 0; }
 }

@@ -80,3 +80,11 @@ html:has(.dgard-modal[open]) { overflow: hidden; }
   .dgard-results section + section { padding: 1rem 0 0; border-inline-start: 0; border-block-start: 1px solid #19171340; }
   .dgard-videos { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
 }
+.landing-button.bridal-reel-link { color: #221a08; border-color: #e7a600; background: #ffcf34; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-button.bridal-reel-link { animation: bridal-reel-glow 3.2s ease-in-out 3; }
+  @keyframes bridal-reel-glow { 50% { background: #fff0a0; box-shadow: 0 0 1rem #ffcf3470; } }
+}
+@media (max-width: 800px) {
+  .dgard-inline-player iframe { block-size: auto; min-block-size: 0; aspect-ratio: 16 / 9; }
+}

@@ -155,7 +155,7 @@
 
 .contact-confirmation a { text-decoration: underline; text-underline-offset: 0.2em; }
 
-.contact-form :is(input, textarea) {
+.contact-form :is(input:not([hidden]), textarea) {
   display: block;
   inline-size: 100%;
   min-inline-size: 0;

@@ -1,6 +1,6 @@
-import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Mail } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Mail, MousePointer2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import type { MouseEvent } from 'react'
+import type { MouseEvent, PointerEvent } from 'react'
 import { portfolio, projects } from '../content'
 import type { Language } from '../locales'
 import { pageLink, paths, projectPath } from '../routes'
@@ -32,7 +32,7 @@ const selectedProjects = [
 
 const workExperience = [
   { project: projects[4], art: 'xlt', title: 'XLT Engineers', role: 'Digital Marketer', detail: 'Handled digital marketing, SEO and product visibility for a construction equipment supplier.' },
-  { project: projects[2], art: 'mergex', title: 'Mergex', role: 'Marketing & Research', detail: 'Market research, service positioning and creative support.' },
+  { project: projects[2], art: 'mergex', title: 'Mergex', role: 'Marketing & Operations', detail: 'Market research, service positioning and creative support.' },
 ] as const
 
 const featured = [...selectedProjects, ...workExperience]
@@ -47,6 +47,9 @@ export function LandingPage({ language }: { language: Language }) {
   const caseDialog = useRef<HTMLDialogElement>(null)
   const aboutSection = useRef<HTMLElement>(null)
   const showcaseGrid = useRef<HTMLDivElement>(null)
+  const swipe = useRef<{ id: number; x: number; y: number; dragging: boolean } | null>(null)
+  const ignoreClickUntil = useRef(0)
+  const [swiping, setSwiping] = useState(false)
   const [featuredIndex, setFeaturedIndex] = useState(0)
   const [showcaseIndex, setShowcaseIndex] = useState(0)
   const [showcaseVisible, setShowcaseVisible] = useState(false)
@@ -70,7 +73,7 @@ export function LandingPage({ language }: { language: Language }) {
   }, [])
 
   useEffect(() => {
-    if (!showcaseVisible || showcaseHovered || showcaseFocused) return
+    if (!showcaseVisible || showcaseHovered || showcaseFocused || swiping) return
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const timer = window.setInterval(() => {
       if (!reducedMotion.matches && !document.hidden && !caseDialog.current?.open) {
@@ -78,7 +81,38 @@ export function LandingPage({ language }: { language: Language }) {
       }
     }, showcaseInterval)
     return () => window.clearInterval(timer)
-  }, [showcaseIndex, showcaseVisible, showcaseHovered, showcaseFocused])
+  }, [showcaseIndex, showcaseVisible, showcaseHovered, showcaseFocused, swiping])
+
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+    ignoreClickUntil.current = 0
+    swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false }
+    setSwiping(true)
+  }
+
+  function moveSwipe(event: PointerEvent<HTMLDivElement>) {
+    const gesture = swipe.current
+    if (!gesture || gesture.id !== event.pointerId) return
+    const dx = event.clientX - gesture.x
+    if (!gesture.dragging) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(event.clientY - gesture.y)) return
+      gesture.dragging = true
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
+    event.currentTarget.style.setProperty('--swipe-offset', `${Math.max(-88, Math.min(88, dx * 0.55))}px`)
+  }
+
+  function finishSwipe(event: PointerEvent<HTMLDivElement>) {
+    const gesture = swipe.current
+    if (!gesture || gesture.id !== event.pointerId) return
+    swipe.current = null
+    setSwiping(false)
+    event.currentTarget.style.removeProperty('--swipe-offset')
+    if (!gesture.dragging) return
+    ignoreClickUntil.current = performance.now() + 350
+    const dx = event.clientX - gesture.x
+    if (event.type === 'pointerup' && Math.abs(dx) >= 38) rotateShowcase(dx < 0 ? 1 : -1)
+  }
 
   function openCase(event: MouseEvent<HTMLAnchorElement>, projectId: (typeof featured)[number]['project']['id']) {
     const dialog = caseDialog.current
@@ -137,8 +171,23 @@ export function LandingPage({ language }: { language: Language }) {
             <div
               className="work-showcase-grid"
               ref={showcaseGrid}
+              onPointerDown={startSwipe}
+              onPointerMove={moveSwipe}
+              onPointerUp={finishSwipe}
+              onPointerCancel={finishSwipe}
+              onLostPointerCapture={finishSwipe}
+              onDragStart={event => event.preventDefault()}
+              onClickCapture={event => {
+                if (event.detail > 0 && performance.now() < ignoreClickUntil.current) {
+                  event.preventDefault()
+                  event.stopPropagation()
+                }
+              }}
               onPointerEnter={event => { if (event.pointerType !== 'touch') setShowcaseHovered(true) }}
-              onPointerLeave={() => setShowcaseHovered(false)}
+              onPointerLeave={event => {
+                setShowcaseHovered(false)
+                if (!swipe.current?.dragging) finishSwipe(event)
+              }}
               onFocus={() => setShowcaseFocused(true)}
               onBlur={event => {
                 if (!event.currentTarget.contains(event.relatedTarget)) setShowcaseFocused(false)
@@ -148,7 +197,7 @@ export function LandingPage({ language }: { language: Language }) {
                 <a className="work-showcase-card" key={project.id} href={link(projectPath(project.id))} aria-haspopup="dialog" onClick={(event) => openCase(event, project.id)}>
                   <div className="work-showcase-top"><span>{tag}</span><ArrowUpRight aria-hidden="true" /></div>
                   <WorkSketch kind={art} />
-                  <div className="work-showcase-copy"><h3>{title}</h3><SketchMark /><p>{detail}</p></div>
+                  <div className="work-showcase-copy"><h3>{title}</h3><SketchMark /><p>{detail}</p><span className="work-card-open"><MousePointer2 aria-hidden="true" /> Click me</span></div>
                 </a>
               ))}
             </div>
@@ -169,7 +218,7 @@ export function LandingPage({ language }: { language: Language }) {
                   <a className="work-journey-link" href={link(projectPath(project.id))} aria-haspopup="dialog" onClick={(event) => openCase(event, project.id)}>
                     <span className="work-journey-date">{project.period}</span>
                     <div className="work-journey-card">
-                      <div><h3>{title}</h3><SketchMark /><strong>{role}</strong><p>{detail}</p></div>
+                      <div><h3>{title}</h3><SketchMark /><strong>{role}</strong><p>{detail}</p><span className="work-card-open"><MousePointer2 aria-hidden="true" /> Click me</span></div>
                       <WorkSketch kind={art} />
                     </div>
                   </a>
@@ -183,8 +232,8 @@ export function LandingPage({ language }: { language: Language }) {
               <h2 id="about-title">More Than Marketing</h2>
               <SketchMark />
               <p>I’m a curious marketer who enjoys the intersection of strategy, content and data. I’m always exploring, learning and building things that make a difference.</p>
-              <a className="landing-about-link" href={link(paths.about)}>
-                <VariableProximity label="Know More About Me" containerRef={aboutSection} />
+              <a className="landing-about-link" href={link(paths.about)} aria-label="Click here to Know More About Me">
+                <span>Click here to <VariableProximity label="Know More About Me" containerRef={aboutSection} /></span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
