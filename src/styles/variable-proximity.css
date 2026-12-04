@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('../assets/roboto-flex-about.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 660 950;
+  font-display: swap;
+  unicode-range: U+20, U+41, U+4B, U+4D, U+62, U+65, U+6E-6F, U+72, U+74-75, U+77;
+}
+
+.variable-proximity {
+  font-family: 'Roboto Flex', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  font-optical-sizing: none;
+}
+
+.variable-proximity-word { display: inline-block; white-space: nowrap; }
+
+.variable-proximity-letter {
+  display: inline-block;
+  font-weight: calc(660 + var(--proximity, 0) * 290);
+  font-variation-settings: 'wght' calc(660 + var(--proximity, 0) * 290), 'opsz' calc(22 + var(--proximity, 0) * 18);
+  transform: translateY(calc(var(--proximity, 0) * -0.035em)) scale(calc(1 + var(--proximity, 0) * 0.055));
+  transform-origin: 50% 80%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .variable-proximity-letter {
+    font-weight: 660;
+    font-variation-settings: 'wght' 660, 'opsz' 22;
+    transform: none;
+  }
+}

@@ -1,0 +1,55 @@
+.prism {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --liquid-flow:
+    radial-gradient(ellipse at 24% 37%, #ffe266 0%, #fff0ad 25%, transparent 59%),
+    radial-gradient(ellipse at 71% 66%, #e8bc36 0%, #ffe381 24%, transparent 58%),
+    conic-gradient(from 205deg at 47% 50%, #fff7dc, #f1d16c, #fffbeb, #f5db86, #fff7dc);
+}
+
+[data-theme='dark'] .prism {
+  --liquid-flow:
+    radial-gradient(ellipse at 30% 42%, #ffe049 0%, #947016 19%, transparent 53%),
+    radial-gradient(ellipse at 72% 66%, #dfb52a 0%, #664713 25%, transparent 57%),
+    conic-gradient(from 205deg at 47% 50%, #18140c, #846218, #1b170e, #5a4514, #18140c);
+}
+
+.prism::before {
+  position: absolute;
+  inset: -32%;
+  background: var(--liquid-flow);
+  filter: blur(22px);
+  opacity: 0.84;
+  animation: liquid-drift 18s ease-in-out infinite alternate;
+  content: '';
+}
+
+.prism[data-renderer='webgl']::before { opacity: 0.5; }
+
+.prism-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  visibility: hidden;
+}
+
+.prism[data-renderer='webgl'] .prism-canvas {
+  visibility: visible;
+  opacity: 0.83;
+  filter: blur(8px);
+}
+
+@keyframes liquid-drift {
+  from { transform: translate3d(-7%, 3%, 0) rotate(-12deg) scale(1.06); }
+  to { transform: translate3d(7%, -4%, 0) rotate(14deg) scale(1.18); }
+}
+
+@keyframes liquid-rim {
+  from { background-position: 8% 20%; }
+  to { background-position: 90% 82%; }
+}

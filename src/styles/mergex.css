@@ -1,0 +1,56 @@
+.mergex-case { --mergex-yellow: #ffcf43; }
+.mergex-hero { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); align-items: center; gap: 0.75rem; }
+.mergex-hero h2#featured-case-title { font-size: clamp(2.6rem, 7.2vw, 5.2rem); line-height: 0.95; font-weight: 950; text-transform: uppercase; }
+.mergex-category { font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 850; line-height: 1.08; letter-spacing: -0.05em; }
+.mergex-date { display: flex; align-items: center; gap: 0.5rem; margin-block: 0.65rem 1rem; }
+.mergex-date svg { flex: none; inline-size: 1.25rem; block-size: 1.25rem; }
+.mergex-building { display: block; inline-size: 100%; block-size: auto; }
+.mergex-building-illustration, .xlt-hero-illustration, .mergex-contribution-art img, .mergex-exploration-illustration img {
+  filter: url('#sharpen-case-art');
+  mask: var(--mergex-art-mask) center / 100% 100% no-repeat;
+}
+.mergex-building-illustration { --mergex-art-mask: url('../assets/mergex-building-mask.png'); }
+.mergex-contribution-art { position: relative; container-type: inline-size; margin-block-start: 0.55rem; }
+.mergex-contribution-art img { --mergex-art-mask: url('../assets/mergex-contributions-mask.png'); inline-size: 100%; block-size: auto; }
+.mergex-contribution-labels { position: absolute; inset: 0; }
+.mergex-contribution-labels li {
+  position: absolute;
+  inset-inline-start: 13.4%;
+  inset-block-start: 24%;
+  inline-size: 25%;
+  font-size: clamp(0.58rem, 3.3cqw, 1rem);
+  font-weight: 750;
+  line-height: 1.12;
+}
+.mergex-contribution-labels li:nth-child(even) { inset-inline-start: 74%; inline-size: 25%; }
+.mergex-contribution-labels li:nth-child(n+3) { inset-block-start: 79%; }
+.mergex-contribution-labels li:nth-child(3) { inset-inline-start: 15%; }
+.mergex-exploration-illustration { position: relative; overflow: hidden; }
+.mergex-exploration-illustration img { --mergex-art-mask: url('../assets/mergex-explorations-mask.png'); position: absolute; max-inline-size: none; block-size: auto; }
+.mergex-case .sketch-mark { inline-size: min(63%, 11rem); margin-inline-start: 0.4rem; }
+.mergex-hero .sketch-mark { inline-size: min(93%, 20rem); }
+.mergex-work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 1.2rem; margin-block-start: 1.6rem; }
+.mergex-area-section { padding-inline-start: 1.25rem; border-inline-start: 1px solid #19171360; }
+.mergex-case ul { margin: 0; padding: 0; list-style: none; }
+.mergex-areas { display: grid; gap: 0.63rem; }
+.mergex-areas li { display: flex; align-items: center; gap: 0.65rem; line-height: 1.22; }
+.mergex-areas svg { flex: none; inline-size: 1.25rem; block-size: 1.25rem; padding: 0.05rem; border: 1px solid; border-radius: 0.25rem; background: var(--mergex-yellow); }
+.mergex-section { margin-block-start: 1.45rem; }
+.mergex-highlights { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid #191713; border-radius: 0.9rem; }
+.mergex-highlights li { display: grid; align-content: start; justify-items: center; gap: 0.4rem; padding: 0.65rem 0.35rem; text-align: center; font-size: clamp(0.78rem, 1.5vw, 1rem); }
+.mergex-highlights li + li { border-inline-start: 1px solid #19171350; }
+.mergex-highlights svg { inline-size: 2rem; block-size: 2rem; stroke-width: 1.65; }
+.mergex-explorations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+.mergex-explorations article { overflow: hidden; padding: 0.7rem; border: 1px solid; border-radius: 0.9rem; }
+.mergex-explorations h4 { margin: 0.3rem 0 0.25rem; font-size: clamp(1rem, 1.9vw, 1.35rem); font-weight: 850; line-height: 1.1; letter-spacing: -0.04em; }
+.mergex-explorations p { font-size: 0.9rem; }
+
+@media (max-width: 580px) {
+  .mergex-hero, .mergex-work-grid { grid-template-columns: minmax(0, 1fr); }
+  .mergex-building { max-inline-size: 25rem; margin-inline: auto; }
+  .mergex-area-section { padding: 1rem 0 0; border-inline-start: 0; border-block-start: 1px solid #19171350; }
+  .mergex-highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mergex-highlights li:nth-child(4) { border-inline-start: 0; }
+  .mergex-highlights li:nth-child(n+4) { border-block-start: 1px solid #19171350; }
+  .mergex-explorations { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Murali Dharan, a digital marketing and content professional in Chennai. Selected work in Meta campaigns, social media, research, and creative production." />
+    <meta name="theme-color" content="#fbf5eb" />
+    <script>
+      const root = document.documentElement
+      root.dataset.theme = 'light'
+      try {
+        if (localStorage.getItem('portfolio-color-theme') === 'dark') {
+          root.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#08090d'
+        }
+      } catch {}
+    </script>
+    <title>Murali Dharan — Portfolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

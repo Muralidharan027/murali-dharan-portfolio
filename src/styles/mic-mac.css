@@ -1,0 +1,21 @@
+.mic-art { position: relative; display: block; inline-size: 100%; overflow: hidden; }
+.mic-art img { position: absolute; max-inline-size: none; block-size: auto; }
+.mic-art--products { clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%, 0 56%, 8% 39%); }
+.mic-art--card { border-radius: 0.9rem 0.9rem 0.35rem 0.35rem; clip-path: none; }
+.mic-case .mergex-hero h2#featured-case-title { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -0.06em; }
+.mic-work-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.mic-map { position: relative; display: grid; align-items: end; min-block-size: clamp(12rem, 28vw, 18rem); margin-block-start: 0.5rem; }
+.mic-map > .mic-art { inline-size: 50%; margin-inline: auto; align-self: end; }
+.mic-map ul { position: absolute; inset: 0; display: grid; grid-template-columns: 23% 23%; grid-template-rows: repeat(2, 1fr); justify-content: space-between; align-items: center; gap: 0.5rem; }
+.mic-map li { display: grid; justify-items: center; gap: 0.35rem; padding: 0.65rem 0.25rem; border: 1px solid; border-radius: 36% 27% 33% 30%; background: #fff8ec; text-align: center; font-size: clamp(0.73rem, 1.5vw, 1rem); line-height: 1.13; }
+.mic-map li svg { inline-size: 1.75rem; block-size: 1.75rem; fill: #ffdc71; }
+.mic-case .mergex-areas { gap: 1rem; margin-block-start: 0.45rem; }
+.mic-selected { padding-block-start: 1rem; border-block-start: 1px solid #19171340; }
+.mic-work-cards article { padding: 0 0 0.8rem; }
+.mic-work-cards h4, .mic-work-cards p { margin-inline: 0.75rem; }
+.mic-work-cards h4 svg { display: inline-block; inline-size: 1em; block-size: 1em; vertical-align: -0.13em; }
+@media (max-width: 580px) {
+  .mic-work-grid { grid-template-columns: minmax(0, 1fr); }
+  .mic-map { min-block-size: 12rem; }
+  .mic-map ul { grid-template-columns: 24% 24%; }
+}

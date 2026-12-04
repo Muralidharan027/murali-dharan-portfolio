@@ -1,0 +1,16 @@
+.xlt-case .mergex-hero h2#featured-case-title { font-size: clamp(2.3rem, 5.2vw, 4.1rem); letter-spacing: -0.055em; }
+.xlt-hero-illustration { --mergex-art-mask: url('../assets/xlt-hero-mask.png'); }
+.xlt-case .mergex-contribution-art img { --mergex-art-mask: url('../assets/xlt-contributions-mask.png'); }
+.xlt-case .mergex-exploration-illustration img { --mergex-art-mask: url('../assets/xlt-work-art-mask.png'); }
+.xlt-case .mergex-contribution-labels li { inset-inline-start: 10%; inset-block-start: 19%; inline-size: 23%; font-size: clamp(0.58rem, 3cqw, 0.95rem); }
+.xlt-case .mergex-contribution-labels li:nth-child(even) { inset-inline-start: 76%; inline-size: 24%; }
+.xlt-case .mergex-contribution-labels li:nth-child(3) { inset-inline-start: 8%; inset-block-start: 56%; }
+.xlt-case .mergex-contribution-labels li:nth-child(4) { inset-block-start: 54%; }
+.xlt-case .mergex-contribution-labels li:nth-child(5) { inset-inline-start: 9%; inset-block-start: 87%; }
+.xlt-case .mergex-contribution-labels li:nth-child(6) { inset-inline-start: 74%; inset-block-start: 87%; }
+.xlt-case .mergex-highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 580px) {
+  .xlt-case .mergex-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xlt-case .mergex-highlights li:nth-child(3) { border-inline-start: 0; border-block-start: 1px solid #19171350; }
+  .xlt-case .mergex-highlights li:nth-child(4) { border-inline-start: 1px solid #19171350; }
+}

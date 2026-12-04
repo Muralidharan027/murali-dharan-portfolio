@@ -1,0 +1,72 @@
+.work-showcase, .landing-experience { padding-block: clamp(1.7rem, 4vw, 3.3rem); }
+.work-showcase-header, .work-journey-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1.4rem; }
+.work-showcase-header h2, .work-journey-header h2 { font-size: clamp(2rem, 4.45vw, 4rem); }
+.work-showcase-header .sketch-mark, .work-journey-header .sketch-mark { inline-size: min(60%, 15rem); }
+.work-showcase-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr) minmax(0, 1fr); align-items: stretch; gap: clamp(0.5rem, 1.2vw, 0.9rem); padding: 1.8rem 2.1% 0; }
+.work-showcase-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: 2px solid #211c15;
+  border-radius: clamp(0.85rem, 1.7vw, 1.45rem);
+  background: #fbf6eb;
+  box-shadow: 0.32rem 0.55rem 0 #66564722, 0.6rem 0.9rem 0 #6656470e;
+  transition: transform 220ms ease;
+}
+.work-showcase-card:nth-child(1) { transform: translateY(1.3rem) rotate(-5deg); }
+.work-showcase-card:nth-child(2) { z-index: 1; transform: translateY(-0.4rem) rotate(-2deg); }
+.work-showcase-card:nth-child(3) { transform: translateY(1.3rem) rotate(5deg); }
+.work-showcase-card:hover, .work-showcase-card:focus-visible { z-index: 2; transform: translateY(-0.25rem); }
+.work-showcase-top { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; padding: 0.85rem 0.85rem 0.3rem; }
+.work-showcase-top span { display: inline-block; padding: 0.26rem 0.6rem; border-radius: 99rem; background: #ffcf34; font-size: clamp(0.68rem, 1.25vw, 0.88rem); font-weight: 800; }
+.work-showcase-top svg { flex: none; inline-size: 1.35rem; block-size: 1.35rem; }
+.work-showcase-copy { margin-block: auto 0; padding: 0.65rem 0.85rem 0.95rem; }
+.work-showcase-copy h3, .work-journey-card h3 { margin: 0; font-size: clamp(1.1rem, 2.35vw, 1.95rem); font-weight: 850; line-height: 1.03; letter-spacing: -0.055em; }
+.work-showcase-copy .sketch-mark { inline-size: min(63%, 7rem); }
+.work-showcase-copy p, .work-journey-card p { line-height: 1.38; }
+.work-showcase-controls { display: flex; align-items: center; justify-content: center; gap: 0.45rem; margin-block-start: 2.65rem; }
+.work-showcase-controls button { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.work-showcase-controls svg { inline-size: 1.45rem; block-size: 1.45rem; }
+.work-showcase-dot::before { display: block; inline-size: 0.9rem; aspect-ratio: 1; border: 2px solid; border-radius: 50%; content: ''; }
+.work-showcase-dot[aria-pressed='true']::before { background: #ffcf34; }
+
+.work-sketch { position: relative; display: block; inline-size: 100%; overflow: hidden; pointer-events: none; }
+.work-sketch img { position: absolute; max-inline-size: none; block-size: auto; }
+.work-showcase-card .work-sketch { inline-size: 98%; margin-inline: auto; }
+.work-sketch--dgard { clip-path: polygon(0 34%, 25% 12%, 34% 8%, 43% 8%, 51% 0, 100% 0, 100% 86%, 61% 94%, 22% 97%, 4% 94%, 4% 71%); }
+.work-sketch--bridal { clip-path: polygon(1% 8%, 89% 0, 99% 22%, 98% 100%, 2% 100%); }
+.work-sketch--mic-mac { clip-path: polygon(2% 65%, 8% 46%, 16% 46%, 16% 24%, 23% 13%, 54% 8%, 59% 0, 82% 0, 83% 13%, 90% 32%, 97% 45%, 96% 78%, 95% 94%, 66% 99%, 47% 96%, 23% 92%, 4% 89%); }
+.work-journey-header > div { flex: 1 1 52%; }
+.work-journey-header > .work-sketch { flex: 1 1 44%; max-inline-size: 47%; }
+.work-journey { --rail: 1rem; position: relative; display: grid; gap: 1.12rem; margin: 1.05rem 0 0; padding: 0 0 0 calc(var(--rail) + 0.95rem); list-style: none; }
+.work-journey::before { position: absolute; inset: 0 auto 0 var(--rail); border-inline-start: 2px solid #211c15; border-radius: 50%; content: ''; }
+.work-journey li { position: relative; }
+.work-journey li::before { position: absolute; z-index: 1; inset: 1.3rem auto auto -1.35rem; inline-size: 0.85rem; aspect-ratio: 1; border: 2px solid #211c15; border-radius: 50%; background: #ffce45; content: ''; }
+.work-journey-link { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: start; gap: 0.85rem; }
+.work-journey-date { position: relative; margin-block-start: 1rem; padding: 0.38rem 0.7rem; border: 1.5px solid #211c15; border-radius: 99rem; background: var(--paper); white-space: nowrap; font-size: clamp(0.72rem, 1.45vw, 0.98rem); font-weight: 800; }
+.work-journey-date::before { position: absolute; inset: 50% 100% auto auto; inline-size: 1rem; border-block-start: 1px solid #211c15; content: ''; }
+.work-journey-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0, 0.92fr); align-items: center; min-inline-size: 0; padding: 0.7rem; border: 1px solid var(--line); border-inline-start-color: transparent; border-radius: 0.35rem 1.5rem 1.5rem 0.35rem; }
+.work-journey-card > div { min-inline-size: 0; padding-inline-end: 0.45rem; }
+.work-journey-card .sketch-mark { inline-size: min(49%, 6.5rem); }
+.work-journey-card strong { display: block; margin-block-end: 0.35rem; font-size: clamp(0.9rem, 1.65vw, 1.25rem); }
+.work-journey-link:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+
+@media (max-width: 700px) {
+  .work-showcase-grid { grid-template-columns: minmax(0, 1fr); max-inline-size: 27rem; margin-inline: auto; padding: 0.8rem 0.15rem 0; }
+  .work-showcase-card { grid-area: 1 / 1; }
+  .work-showcase-card:not(:first-child) { visibility: hidden; transform: none; }
+  .work-showcase-card:first-child { transform: none; }
+  .work-showcase-controls { margin-block-start: 0.95rem; }
+  .work-showcase-controls button { inline-size: 2.75rem; block-size: 2.75rem; }
+  .work-showcase-header { flex-wrap: wrap; }
+  .work-journey { --rail: 0.43rem; }
+  .work-journey-link { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  .work-journey-date { justify-self: start; }
+  .work-journey-card { border-inline-start-color: var(--line); border-radius: 0.9rem; }
+}
+@media (max-width: 420px) {
+  .work-journey-header > .work-sketch { align-self: center; max-inline-size: 39%; }
+  .work-journey-card { grid-template-columns: minmax(0, 1fr); }
+}
